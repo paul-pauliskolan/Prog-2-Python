@@ -33,25 +33,25 @@
     Customer --&gt; Account : owns
 
     class Bank {
-        -string name
+        -str name
         -list customers
-        +addCustomer(customer) void
+        +addCustomer(customer) None
         +findCustomer(name) Customer
     }
 
     class Customer {
-        -string name
-        -string customerId
+        -str name
+        -str customerId
         -list accounts
-        +addAccount(account) void
+        +addAccount(account) None
         +getAccounts() list
-        +getName() string
+        +getName() str
     }
 
     class Account {
-        -string accountNumber
+        -str accountNumber
         -float balance
-        +deposit(amount) void
+        +deposit(amount) None
         +withdraw(amount) bool
         +getBalance() float
     }</code></pre>
@@ -64,25 +64,25 @@
     Customer --&gt; Account : owns
 
     class Bank {
-        -string name
+        -str name
         -list customers
-        +addCustomer(customer) void
+        +addCustomer(customer) None
         +findCustomer(name) Customer
     }
 
     class Customer {
-        -string name
-        -string customerId
+        -str name
+        -str customerId
         -list accounts
-        +addAccount(account) void
+        +addAccount(account) None
         +getAccounts() list
-        +getName() string
+        +getName() str
     }
 
     class Account {
-        -string accountNumber
+        -str accountNumber
         -float balance
-        +deposit(amount) void
+        +deposit(amount) None
         +withdraw(amount) bool
         +getBalance() float
     }</code></pre>

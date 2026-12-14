@@ -79,11 +79,12 @@
                     <h2>Klassdiagram för <code>Dog</code></h2>
                     <pre><code class="language-mermaid">classDiagram
     class Dog {
-        -string name
+        -str name
         -int age
-        +bark() void
-        +haveBirthday() void
+        +bark() None
+        +haveBirthday() None
     }</code></pre>
+                    <p><code>bark()</code> skriver ut ”Voff!” och avslutas utan <code>return</code>. Python returnerar då <code>None</code>, som vi visar i diagrammet. I Java och C# betyder <code>void</code> att metoden inte returnerar något värde.</p>
                 </div>
             </section>
 
@@ -135,12 +136,12 @@
     Dog --&gt; Animal : inherits
 
     class Animal {
-        +speak() void
+        +speak() None
     }
 
     class Dog {
-        +bark() void
-        +speak() void
+        +bark() None
+        +speak() None
     }</code></pre>
                 </div>
             </section>
@@ -182,16 +183,16 @@ class Dog(Animal):
     School --&gt; Student : has
 
     class Student {
-        -string name
+        -str name
         -int age
-        +printInfo() void
+        +printInfo() None
     }
 
     class School {
-        -string name
-        -string city
+        -str name
+        -str city
         -list students
-        +addStudent(student) void
+        +addStudent(student) None
     }</code></pre>
                 </div>
             </section>
@@ -231,25 +232,25 @@ class Dog(Animal):
     Customer --&gt; Account : owns
 
     class Bank {
-        -string name
+        -str name
         -list customers
-        +addCustomer(customer) void
+        +addCustomer(customer) None
         +findCustomer(name) Customer
     }
 
     class Customer {
-        -string name
-        -string customerId
+        -str name
+        -str customerId
         -list accounts
-        +addAccount(account) void
+        +addAccount(account) None
         +getAccounts() list
-        +getName() string
+        +getName() str
     }
 
     class Account {
-        -string accountNumber
+        -str accountNumber
         -float balance
-        +deposit(amount) void
+        +deposit(amount) None
         +withdraw(amount) bool
         +getBalance() float
     }</code></pre>
