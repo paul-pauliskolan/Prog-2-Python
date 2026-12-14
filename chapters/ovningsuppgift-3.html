@@ -66,6 +66,20 @@
                         har genomfört.</li>
                 </ol>
 
+                <h3>Så kan du beskriva klasserna</h3>
+                <p>Välj antingen ett UML-klassdiagram eller en textbeskrivning. Visa vilka attribut och metoder
+                    klasserna har och hur klasserna hänger ihop. Här är exempel från två av projekten.</p>
+                <ul>
+                    <li><code>Library --&gt; Book : has</code> visar en association. Biblioteket håller reda på böcker.</li>
+                    <li><code>Player --&gt; Character : inherits</code> betyder att <code>Player</code> ärver från
+                        <code>Character</code>. I kursens förenklade notation skiljer etiketten <code>inherits</code>
+                        arv från en association. I standard-UML pekar en tom triangel mot basklassen.</li>
+                </ul>
+                <p>Om du anger returtyper som i <a href="chapter-3-5.html">kapitel 3.5</a>, låt dem stämma med koden.
+                    En publik metod som svarar <code>True</code> eller <code>False</code> på frågan om en bok är
+                    ledig kan skrivas <code>+is_available() bool</code>. En metod som bara skriver ut bokens titel
+                    och sedan avslutas kan skrivas <code>+print_title() None</code>.</p>
+
                 <h2>Välj ett av följande projekt</h2>
 
                 <h3>Alternativ 1: Bibliotekssystem</h3>
@@ -118,6 +132,7 @@
                 <ul>
                     <li>Har du minst två egna klasser?</li>
                     <li>Använder du objekt på ett tydligt sätt?</li>
+                    <li>Stämmer klassdiagrammet eller textbeskrivningen med klasserna i din färdiga kod?</li>
                     <li>Har du testat alla funktioner?</li>
                     <li>Är din kod kommenterad?</li>
                     <li>Har du använt arv eller flera objekt om det krävs?</li>

@@ -98,17 +98,19 @@ Hunden viftar på svansen.</code></pre>
                 <div class="slide-content">
                     <p class="slide-kicker">UML</p>
                     <h2>Arv i klassdiagram</h2>
+                    <p>Vi använder en enkel pil med <code>inherits</code>. I standard-UML pekar en tom triangel mot basklassen.</p>
                     <pre><code class="language-mermaid">classDiagram
     direction BT
     Dog --&gt; Animal : inherits
 
     class Animal {
-        +breathe()
+        +breathe() None
     }
 
     class Dog {
-        +wag_tail()
+        +wag_tail() None
     }</code></pre>
+                    <p><code>Dog</code> ärver <code>breathe()</code> från <code>Animal</code>. Metoden skriver ut text och returnerar <code>None</code>.</p>
                 </div>
             </section>
 
@@ -191,19 +193,19 @@ for animal in animals:
     Bird --&gt; Animal : inherits
 
     class Animal {
-        +speak()
+        +speak() None
     }
 
     class Dog {
-        +speak()
+        +speak() None
     }
 
     class Cat {
-        +speak()
+        +speak() None
     }
 
     class Bird {
-        +speak()
+        +speak() None
     }</code></pre>
                 </div>
             </section>
@@ -270,7 +272,8 @@ Beep</code></pre>
 for shape in shapes:
     print("Area:", shape.area())</code></pre>
                     <p class="fragment">Alla objekt har <code>area()</code>.</p>
-                    <p class="fragment">Men varje klass räknar på sitt eget sätt.</p>
+                    <p class="fragment">Rektangeln ger <code>20</code> av typen <code>int</code>. Med bredden <code>4.5</code> blir resultatet <code>22.5</code> av typen <code>float</code>.</p>
+                    <p class="fragment"><code>int | float</code> betyder heltal eller flyttal. Cirkelns beräkning använder <code>3.14</code> och ger ett flyttal.</p>
                 </div>
             </section>
 
@@ -284,18 +287,18 @@ for shape in shapes:
     Circle --&gt; Shape : inherits
 
     class Shape {
-        +area()
+        +area() int
     }
 
     class Rectangle {
-        -width
-        -height
-        +area()
+        -int | float width
+        -int | float height
+        +area() int | float
     }
 
     class Circle {
-        -radius
-        +area()
+        -int | float radius
+        +area() float
     }</code></pre>
                 </div>
             </section>
@@ -322,13 +325,13 @@ for shape in shapes:
     Student --&gt; Person : inherits
 
     class Person {
-        +name
-        +introduce()
+        +str name
+        +introduce() None
     }
 
     class Student {
-        +school
-        +introduce()
+        +str school
+        +introduce() None
     }</code></pre>
                 </div>
             </section>

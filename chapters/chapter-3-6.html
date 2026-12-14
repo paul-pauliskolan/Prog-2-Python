@@ -65,18 +65,27 @@ dog.breathe()</code></pre>
                 <p>Klassen <code>Dog</code> har en egen metod, <code>wag_tail()</code>, men ingen egen
                     <code>breathe()</code>. Objektet kan ändå använda <code>breathe()</code> eftersom <code>Dog</code>
                     ärver från <code>Animal</code>.</p>
-                <p>UML-diagrammet visar arvet med en pil från subklassen till basklassen.</p>
+                <p>Läs pilen från <code>Dog</code> till <code>Animal</code> som ”Dog ärver från Animal”.
+                    Precis som i <a href="chapter-3-5.html">kapitel 3.5</a> använder vi en förenklad pil med
+                    etiketten <code>inherits</code>. I standard-UML visar en heldragen linje med en tom triangel
+                    mot basklassen att det är arv.</p>
                 <pre><code class="language-mermaid">classDiagram
     direction BT
     Dog --&gt; Animal : inherits
 
     class Animal {
-        +breathe()
+        +breathe() None
     }
 
     class Dog {
-        +wag_tail()
+        +wag_tail() None
     }</code></pre>
+
+                <p>Varför står <code>+breathe() None</code> bara i <code>Animal</code>?
+                    Plustecknet visar att metoden är publik. <code>Dog</code> ärver metoden och behöver därför
+                    inte upprepa den i sin klassruta. När du anropar <code>dog.breathe()</code> skrivs
+                    ”Djuret andas.” ut. Metoden når slutet utan <code>return</code> och returnerar därför
+                    <code>None</code>.</p>
 
                 <h3>Superklass eller basklass</h3>
                 <p>Superklassen, även kallad basklassen, är klassen som andra klasser ärver från. I exemplet ovan är
@@ -101,11 +110,11 @@ dog.breathe()</code></pre>
     Dog --&gt; Animal : inherits
 
     class Animal {
-        +speak()
+        +speak() None
     }
 
     class Dog {
-        +wag_tail()
+        +wag_tail() None
     }</code></pre>
 
                 <h3>Override</h3>
@@ -137,20 +146,23 @@ for animal in animals:
     Bird --&gt; Animal : inherits
 
     class Animal {
-        +speak()
+        +speak() None
     }
 
     class Dog {
-        +speak()
+        +speak() None
     }
 
     class Cat {
-        +speak()
+        +speak() None
     }
 
     class Bird {
-        +speak()
+        +speak() None
     }</code></pre>
+
+                <p>Här står <code>speak()</code> även i subklasserna eftersom var och en har en egen
+                    version av metoden. Alla versioner i exemplet skriver ut ett ljud och returnerar <code>None</code>.</p>
 
                 <h3>Skillnaden mellan override och polymorfism</h3>
                 <p><strong>Override</strong> handlar om hur en subklass ändrar en metod. <strong>Polymorfism</strong>
@@ -374,19 +386,29 @@ for shape in shapes:
     Circle --&gt; Shape : inherits
 
     class Shape {
-        +area()
+        +area() int
     }
 
     class Rectangle {
-        -width
-        -height
-        +area()
+        -int | float width
+        -int | float height
+        +area() int | float
     }
 
     class Circle {
-        -radius
-        +area()
+        -int | float radius
+        +area() float
     }</code></pre>
+
+                <p>Här returnerar <code>area()</code> ett tal som loopen sedan skriver ut.
+                    Basklassens metod ger heltalet <code>0</code>. För <code>Rectangle(4, 5)</code> blir
+                    returvärdet <code>20</code> av typen <code>int</code>. Med bredden <code>4.5</code>
+                    blir det i stället <code>22.5</code> av typen <code>float</code>.
+                    Därför står det <code>int | float</code>, där <code>|</code> betyder ”eller”.
+                    Cirkelns beräkning ger ett flyttal eftersom den använder <code>3.14</code>.</p>
+                <p>Minustecknet visar privata attribut i modellen. I Python markerar understrecket i
+                    exempelvis <code>_width</code> att attributet är avsett för internt bruk.
+                    Det hindrar inte åtkomst utifrån.</p>
 
                 <h2>super(): utöka basklassens metod</h2>
                 <pre><code>class Person:
@@ -415,13 +437,13 @@ class Student(Person):
     Student --&gt; Person : inherits
 
     class Person {
-        +name
-        +introduce()
+        +str name
+        +introduce() None
     }
 
     class Student {
-        +school
-        +introduce()
+        +str school
+        +introduce() None
     }</code></pre>
 
                 <h2>Öva själv</h2>
