@@ -40,7 +40,7 @@
                     <li><strong>Klassdiagram:</strong> en UML-modell som visar klasser, attribut, metoder och relationer.</li>
                     <li><strong>Attribut eller fält:</strong> variabler som hör till en klass eller ett objekt, till exempel <code>self.name</code> eller <code>self.balance</code>.</li>
                     <li><strong>Metoder:</strong> funktioner som hör till en klass eller ett objekt.</li>
-                    <li><strong>Association:</strong> en relation mellan två klasser.</li>
+                    <li><strong>Association:</strong> en koppling mellan objekt, till exempel en skola och dess elever.</li>
                     <li><strong>Arv:</strong> en relation där en klass ärver från en annan.</li>
                 </ul>
 
@@ -77,7 +77,22 @@
         +bark() None
         +haveBirthday() None
     }</code></pre>
-                <p><strong>Varför står det <code>None</code> i diagrammet?</strong> Metoden <code>bark()</code> skriver ut ”Voff!” och når sedan slutet utan en <code>return</code>-sats. Då returnerar Python automatiskt värdet <code>None</code>. Därför anger vi <code>None</code> som returtyp i diagrammet. I Java och C# betyder <code>void</code> att metoden inte returnerar något värde.</p>
+                <h3>Vad får du tillbaka när du anropar en metod?</h3>
+                <p>I våra diagram står <strong>returtypen</strong> efter parenteserna. Den visar vilken typ av
+                    värde du får tillbaka. <strong>Returvärdet</strong> är det konkreta värdet vid ett visst anrop.</p>
+                <p>Läs raden <code>+bark() None</code>. Plustecknet betyder att metoden är publik.
+                    De tomma parenteserna visar att du kan anropa den utan argument.
+                    Vad händer om du skriver <code>resultat = dog.bark()</code>?</p>
+                <ul>
+                    <li>På skärmen ser du <code>Voff!</code> eftersom metoden använder <code>print()</code>.</li>
+                    <li>I variabeln <code>resultat</code> får du <code>None</code>. Python returnerar automatiskt
+                        det värdet när metoden når slutet utan en <code>return</code>-sats.</li>
+                </ul>
+                <p>Jämför med <code>+withdraw(amount) bool</code> i bankexemplet längre ner.
+                    Ett lyckat uttag ger <code>True</code> och ett misslyckat ger <code>False</code>.
+                    Båda värdena har typen <code>bool</code>.</p>
+                <p>I Java och C# betyder <code>void</code> att metoden inte returnerar något värde.
+                    I Python är <code>None</code> ett värde som du kan spara i en variabel.</p>
 
                 <p>Samma klass kan skrivas så här i Python. Attributen i diagrammet motsvarar
                     <code>self._name</code> och <code>self._age</code> i koden, och metoderna motsvarar
@@ -103,15 +118,20 @@ dog.have_birthday()</code></pre>
                     <li><code>+</code> betyder publik.</li>
                     <li><code>-</code> betyder privat.</li>
                     <li><code>#</code> betyder skyddad, alltså protected.</li>
-                    <li>Typen, till exempel <code>string</code> eller <code>int</code>, visar vilken datatyp attributet har.</li>
+                    <li>Typen, till exempel <code>str</code> eller <code>int</code>, visar vilken datatyp attributet har.</li>
                 </ul>
-                <p>I UML skrivs metodnamn ofta som <code>haveBirthday()</code> eller <code>printInfo()</code>. I Python
+                <p>I diagrammet markerar <code>-</code> att attributet är privat i modellen. I Python signalerar
+                    ett inledande understreck som i <code>self._age</code> att attributet är avsett för internt bruk.
+                    Python hindrar inte åtkomst utifrån. UML:s <code>private</code> och <code>protected</code>
+                    har därför ingen exakt motsvarighet i den här koden.</p>
+                <p>I våra diagram skriver vi metodnamn som <code>haveBirthday()</code> eller <code>printInfo()</code>. I Python
                     använder man oftast snake_case, till exempel <code>have_birthday()</code> och
                     <code>print_info()</code>.</p>
 
                 <h2>Relationer mellan klasser: arv</h2>
-                <p>Här visar den enkla pilen att <code>Dog</code> ärver från <code>Animal</code>. Etiketten
-                    <code>inherits</code> förklarar relationen.</p>
+                <p>I standard-UML visar en linje med en tom triangel mot basklassen att en klass ärver från en annan.
+                    Här använder vi kursens förenklade pil med etiketten <code>inherits</code>.
+                    Läs den som ”<code>Dog</code> ärver från <code>Animal</code>”.</p>
                 <pre><code class="language-mermaid">classDiagram
     Dog --&gt; Animal : inherits
 
@@ -144,7 +164,7 @@ dog.speak()
 dog.bark()</code></pre>
 
                 <h2>Association mellan klasser</h2>
-                <p>Association betyder att två klasser har en koppling. En skola kan till exempel ha flera studenter.</p>
+                <p>En association visar hur objekt kan vara kopplade till varandra. En skola kan till exempel ha flera studenter.</p>
                 <pre><code class="language-mermaid">classDiagram
     School --&gt; Student : has
 
@@ -197,7 +217,7 @@ school.add_student(student)</code></pre>
         -str name
         -list customers
         +addCustomer(customer) None
-        +findCustomer(name) Customer
+        +findCustomer(name) Customer | None
     }
 
     class Customer {
@@ -211,11 +231,24 @@ school.add_student(student)</code></pre>
 
     class Account {
         -str accountNumber
-        -float balance
+        -int | float balance
         +deposit(amount) None
         +withdraw(amount) bool
-        +getBalance() float
+        +getBalance() int | float
     }</code></pre>
+
+                <h3>Vad betyder returtyperna i banken?</h3>
+                <p>Kontot börjar med 500 kr. Jämför de här anropen i tur och ordning.</p>
+                <ol>
+                    <li><code>account.deposit(100)</code> höjer saldot till 600 kr. Metoden returnerar <code>None</code>.</li>
+                    <li><code>account.withdraw(200)</code> lyckas och returnerar <code>True</code>. Nu finns 400 kr kvar.</li>
+                    <li><code>account.withdraw(500)</code> returnerar <code>False</code> eftersom pengarna inte räcker. Saldot är fortfarande 400 kr.</li>
+                    <li><code>account.get_balance()</code> returnerar <code>400</code>, ett heltal av typen <code>int</code>.</li>
+                </ol>
+                <p>Tecknet <code>|</code> betyder ”eller”. Saldot kan vara <code>int</code> eller <code>float</code>
+                    beroende på vilka tal vi använder. <code>findCustomer(name)</code> ger ett <code>Customer</code>-objekt
+                    om kunden finns och <code>None</code> annars. <code>getName()</code> ger en sträng
+                    (<code>str</code>) och <code>getAccounts()</code> en lista (<code>list</code>).</p>
 
                 <p>Här är en förenklad kodversion av samma modell. Lägg märke till att listorna visar relationerna:
                     banken har kunder och kunden har konton.</p>
@@ -280,7 +313,7 @@ bank.add_customer(customer)</code></pre>
                 <section class="interactive-exercise">
                     <h2>Övning 1: Läs ett klassdiagram</h2>
                     <p>Studera UML-diagrammet för <code>Dog</code> tidigare i kapitlet. Skriv ner klassens namn,
-                        attribut, metoder, datatyper och synlighet. Skriv därefter motsvarande Python-klass och skapa
+                        attribut, metoder, datatyper, returtyper och synlighet. Skriv därefter motsvarande Python-klass och skapa
                         ett objekt som använder båda metoderna.</p>
                     <p class="exercise-note"><strong>Fundera:</strong> Vilka delar av UML-diagrammet motsvarar
                         <code>self</code>-attributen?</p>
@@ -367,7 +400,7 @@ bank.add_customer(customer)</code></pre>
                     <li>Välj <strong>Palette -> UML</strong> för att visa UML-symbolerna.</li>
                     <li>Lägg in en klassruta för varje klass, till exempel <code>Bank</code>, <code>Customer</code> och <code>Account</code>.</li>
                     <li>Skriv klassens namn överst i rutan. Skriv attribut under namnet, till exempel <code>- name</code> och <code>- balance</code>.</li>
-                    <li>Skriv metoder längst ner i rutan, till exempel <code>+ deposit(amount)</code> och <code>+ getBalance()</code>.</li>
+                    <li>Skriv metoder längst ner i rutan, till exempel <code>+deposit(amount) None</code> och <code>+withdraw(amount) bool</code>.</li>
                     <li>Dra linjer mellan klasserna för att visa relationer. Exempel: <code>Bank</code> har kunder och <code>Customer</code> har konton.</li>
                     <li>Använd automatisk layout om diagrammet blir rörigt. yEd Live har färdiga layouter, bland annat för UML.</li>
                     <li>Spara ofta. Välj gärna <strong>GraphML</strong> om du vill kunna öppna och redigera diagrammet igen senare. Google Drive går också bra om det fungerar på din dator.</li>
@@ -470,7 +503,7 @@ bank.add_customer(customer)</code></pre>
                             options: [
                                 'Att en klass saknar metoder',
                                 'Att alla attribut är privata',
-                                'Att två klasser har en koppling eller relation',
+                                'Att objekt kan vara kopplade till varandra',
                                 'Att en metod måste returnera true'
                             ],
                             correct: 2,
@@ -478,7 +511,7 @@ bank.add_customer(customer)</code></pre>
                             explanation: 'Exempel: en Customer kan ha ett eller flera Account-objekt.'
                         },
                         {
-                            question: 'Vad visar en arv-relation i ett klassdiagram?',
+                            question: 'Vad visar en arvsrelation i ett klassdiagram?',
                             options: [
                                 'Att två klasser aldrig får samarbeta',
                                 'Att alla objekt ska sorteras alfabetiskt',

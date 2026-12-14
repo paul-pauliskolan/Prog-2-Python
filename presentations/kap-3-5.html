@@ -68,7 +68,7 @@
                         <li class="fragment"><code>+</code> betyder publik</li>
                         <li class="fragment"><code>-</code> betyder privat</li>
                         <li class="fragment"><code>#</code> betyder skyddad, alltså protected</li>
-                        <li class="fragment">Typen visar datatyp, till exempel <code>string</code> eller <code>int</code></li>
+                        <li class="fragment">I Python markerar <code>_name</code> internt bruk. Understrecket hindrar inte åtkomst utifrån.</li>
                     </ul>
                 </div>
             </section>
@@ -84,7 +84,19 @@
         +bark() None
         +haveBirthday() None
     }</code></pre>
-                    <p><code>bark()</code> skriver ut ”Voff!” och avslutas utan <code>return</code>. Python returnerar då <code>None</code>, som vi visar i diagrammet. I Java och C# betyder <code>void</code> att metoden inte returnerar något värde.</p>
+                    <p>Efter parenteserna står returtypen. I <code>+bark() None</code> visar <code>None</code> vad du får tillbaka.</p>
+                </div>
+            </section>
+
+            <section class="slide">
+                <div class="slide-content">
+                    <p class="slide-kicker">Returtyper</p>
+                    <h2>Vad hamnar i resultat?</h2>
+                    <p class="fragment"><code>resultat = dog.bark()</code></p>
+                    <p class="fragment">På skärmen ser du <code>Voff!</code> från <code>print()</code>.</p>
+                    <p class="fragment">I <code>resultat</code> får du <code>None</code> eftersom metoden når slutet utan <code>return</code>.</p>
+                    <p class="fragment">I Java och C# betyder <code>void</code> att metoden inte returnerar något värde.</p>
+                    <p class="fragment">Jämför med <code>+withdraw(amount) bool</code>. Returtypen är <code>bool</code>. Returvärdet är <code>True</code> eller <code>False</code>.</p>
                 </div>
             </section>
 
@@ -93,7 +105,7 @@
                     <p class="slide-kicker">Tolka</p>
                     <h2>Vad visar <code>Dog</code>?</h2>
                     <ul>
-                        <li class="fragment"><code>name</code> är ett privat attribut av typen <code>string</code>.</li>
+                        <li class="fragment"><code>name</code> är ett privat attribut av typen <code>str</code>.</li>
                         <li class="fragment"><code>age</code> är ett privat attribut av typen <code>int</code>.</li>
                         <li class="fragment"><code>bark()</code> är en publik metod.</li>
                         <li class="fragment"><code>haveBirthday()</code> är en publik metod.</li>
@@ -124,6 +136,7 @@
                     <p class="slide-kicker">Relation</p>
                     <h2>Arv</h2>
                     <p class="fragment">Arv betyder att en klass bygger vidare på en annan klass.</p>
+                    <p class="fragment">I UML pekar en tom triangel mot basklassen. I kursens förenklade diagram markerar vi arv med etiketten <code>inherits</code>.</p>
                     <p class="fragment">I Python syns det till exempel som <code>class Dog(Animal):</code>.</p>
                 </div>
             </section>
@@ -169,7 +182,7 @@ class Dog(Animal):
                 <div class="slide-content">
                     <p class="slide-kicker">Relation</p>
                     <h2>Association</h2>
-                    <p class="fragment">Association betyder att två klasser har en koppling.</p>
+                    <p class="fragment">En association visar hur objekt kan vara kopplade till varandra.</p>
                     <p class="fragment">En skola kan till exempel ha flera studenter.</p>
                     <p class="fragment">I kod kan kopplingen visas med en lista av objekt.</p>
                 </div>
@@ -235,7 +248,7 @@ class Dog(Animal):
         -str name
         -list customers
         +addCustomer(customer) None
-        +findCustomer(name) Customer
+        +findCustomer(name) Customer | None
     }
 
     class Customer {
@@ -249,11 +262,22 @@ class Dog(Animal):
 
     class Account {
         -str accountNumber
-        -float balance
+        -int | float balance
         +deposit(amount) None
         +withdraw(amount) bool
-        +getBalance() float
+        +getBalance() int | float
     }</code></pre>
+                </div>
+            </section>
+
+            <section class="slide">
+                <div class="slide-content">
+                    <p class="slide-kicker">Returtyper</p>
+                    <h2>Räcker pengarna?</h2>
+                    <p class="fragment">Kontot har 500 kr. <code>deposit(100)</code> höjer saldot till 600 kr och returnerar <code>None</code>.</p>
+                    <p class="fragment"><code>withdraw(200)</code> ger <code>True</code>. Nu finns 400 kr kvar.</p>
+                    <p class="fragment"><code>withdraw(500)</code> ger <code>False</code>. Saldot är fortfarande 400 kr.</p>
+                    <p class="fragment"><code>|</code> betyder ”eller”. Saldot kan vara <code>int</code> eller <code>float</code>. En kundsökning ger ett kundobjekt eller <code>None</code>.</p>
                 </div>
             </section>
 

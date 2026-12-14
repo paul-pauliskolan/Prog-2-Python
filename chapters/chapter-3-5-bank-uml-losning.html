@@ -36,7 +36,7 @@
         -str name
         -list customers
         +addCustomer(customer) None
-        +findCustomer(name) Customer
+        +findCustomer(name) Customer | None
     }
 
     class Customer {
@@ -50,10 +50,10 @@
 
     class Account {
         -str accountNumber
-        -float balance
+        -int | float balance
         +deposit(amount) None
         +withdraw(amount) bool
-        +getBalance() float
+        +getBalance() int | float
     }</code></pre>
 
                 <h2>Mermaid-kod</h2>
@@ -67,7 +67,7 @@
         -str name
         -list customers
         +addCustomer(customer) None
-        +findCustomer(name) Customer
+        +findCustomer(name) Customer | None
     }
 
     class Customer {
@@ -81,11 +81,14 @@
 
     class Account {
         -str accountNumber
-        -float balance
+        -int | float balance
         +deposit(amount) None
         +withdraw(amount) bool
-        +getBalance() float
+        +getBalance() int | float
     }</code></pre>
+
+                <p>Tecknet <code>|</code> betyder ”eller”. Saldot kan vara ett heltal eller ett flyttal.
+                    En kundsökning returnerar ett kundobjekt eller <code>None</code> om kunden saknas.</p>
 
                 <h2>Python-kod</h2>
                 <p>Ladda ner kodexemplet:
